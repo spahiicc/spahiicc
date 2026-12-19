@@ -19,6 +19,9 @@ BLACK_POINT = 0.26        # brightness below this is left empty
 ASSEMBLE_SECONDS = 3.6    # time for the rain to settle into the face
 FLICKER_FRACTION = 0.035  # share of digits that keep gently flickering
 SEED = 7
+SUNSET = True             # city skyline at sunset behind everything
+SUN_X, SUN_Y, SUN_R = 905, 548, 58
+HORIZON = 470             # where the sky glow peaks behind the skyline
 
 # Crop, as fractions of the upright photo: head and shoulders.
 CROP_LEFT, CROP_TOP, CROP_WIDTH = 0.13, 0.21, 0.815
@@ -31,7 +34,7 @@ SHOULDER_SLOPE = 1.6       # how fast the shoulder region widens downwards
 W, H = 1200, 600
 FACE_X, FACE_Y, FACE_W, FACE_H = 24, 18, 528, 564
 CHAR_ASPECT = 1.6         # glyph cell height / width for a monospace font
-TERM_X, TERM_Y, TERM_W, TERM_H = 580, 96, 600, 420
+TERM_X, TERM_Y, TERM_W, TERM_H = 580, 40, 600, 420
 TERM_FONT = 22
 TERMINAL = [
     ("cmd", "whoami"),
@@ -146,6 +149,72 @@ def quantise(grid):
     vis = grid > BLACK_POINT
     levels[vis] = np.clip((span[vis] * SHADES).astype(int) + 1, 1, SHADES)
     return levels
+
+
+def city_background(seed=SEED + 1):
+    """Sunset sky, sun and a two-layer city skyline, drawn with plain shapes."""
+    rnd = random.Random(seed)
+    o = ['<defs>'
+         '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
+         f'<stop offset="0" stop-color="{BG}"/>'
+         '<stop offset=".38" stop-color="#141a33"/>'
+         '<stop offset=".58" stop-color="#2b2150"/>'
+         '<stop offset=".70" stop-color="#5a2a55"/>'
+         '<stop offset=".78" stop-color="#a8424f"/>'
+         '<stop offset=".84" stop-color="#e0703f"/>'
+         '<stop offset=".90" stop-color="#f4a259"/>'
+         '<stop offset="1" stop-color="#f8c27a"/>'
+         '</linearGradient>'
+         '<radialGradient id="sun" cx=".5" cy=".5" r=".5">'
+         '<stop offset="0" stop-color="#fff1c9"/><stop offset=".55" stop-color="#ffd27f"/>'
+         '<stop offset="1" stop-color="#ff9a4d"/></radialGradient>'
+         '<radialGradient id="glow" cx=".5" cy=".5" r=".5">'
+         '<stop offset="0" stop-color="#ffb366" stop-opacity=".55"/>'
+         '<stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>'
+         '<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">'
+         '<stop offset="0" stop-color="#05070c" stop-opacity="0"/>'
+         '<stop offset="1" stop-color="#05070c" stop-opacity=".55"/></linearGradient>'
+         '<radialGradient id="shade" cx=".5" cy=".5" r=".5">'
+         f'<stop offset="0" stop-color="{BG}" stop-opacity=".85"/>'
+         f'<stop offset=".7" stop-color="{BG}" stop-opacity=".6"/>'
+         f'<stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>'
+         '</defs>',
+         f'<rect width="{W}" height="{H}" fill="url(#sky)"/>']
+    # a few faint stars in the dark upper sky
+    for _ in range(46):
+        x, y = rnd.uniform(0, W), rnd.uniform(4, H * 0.42)
+        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(.5, 1.3):.1f}" '
+                 f'fill="#e8f4ff" opacity="{rnd.uniform(.25, .7):.2f}"/>')
+    o.append(f'<circle cx="{SUN_X}" cy="{SUN_Y}" r="{SUN_R * 3.4:.0f}" fill="url(#glow)"/>')
+    o.append(f'<circle cx="{SUN_X}" cy="{SUN_Y}" r="{SUN_R}" fill="url(#sun)"/>')
+
+    def skyline(base_h, var_h, color, win_color, win_p, min_w, max_w):
+        x = -10.0
+        while x < W:
+            bw = rnd.uniform(min_w, max_w)
+            bh = base_h + rnd.random() ** 1.6 * var_h
+            top = H - bh
+            o.append(f'<rect x="{x:.0f}" y="{top:.0f}" width="{bw + 1:.0f}" height="{bh:.0f}" fill="{color}"/>')
+            r = rnd.random()
+            if r < 0.18:      # antenna
+                o.append(f'<rect x="{x + bw / 2 - 1:.0f}" y="{top - 22:.0f}" width="2" height="22" fill="{color}"/>')
+            elif r < 0.30:    # stepped roof
+                o.append(f'<rect x="{x + bw * .2:.0f}" y="{top - 12:.0f}" width="{bw * .6:.0f}" height="13" fill="{color}"/>')
+            if win_color:
+                for wy in range(int(top) + 8, H - 6, 11):
+                    for wx in range(int(x) + 5, int(x + bw) - 6, 8):
+                        if rnd.random() < win_p:
+                            o.append(f'<rect x="{wx}" y="{wy}" width="3" height="5" fill="{win_color}" '
+                                     f'opacity="{rnd.uniform(.35, .9):.2f}"/>')
+            x += bw + rnd.uniform(-2, 4)
+
+    skyline(45, 105, "#3a2346", None, 0, 26, 64)                 # distant, hazy
+    skyline(22, 85, "#0b0d16", "#ffc978", 0.16, 22, 58)        # near, with lit windows
+    o.append(f'<rect y="{H * .55:.0f}" width="{W}" height="{H * .45:.0f}" fill="url(#fade)"/>')
+    # soft shadow behind the portrait keeps the digits readable over the sky
+    o.append(f'<ellipse cx="{FACE_X + FACE_W * .52:.0f}" cy="{FACE_Y + FACE_H * .55:.0f}" '
+             f'rx="{FACE_W * .62:.0f}" ry="{FACE_H * .62:.0f}" fill="url(#shade)"/>')
+    return "\n".join(o)
 
 
 def build_svg(levels):
@@ -283,11 +352,13 @@ def build_svg(levels):
     a("@media (prefers-reduced-motion:reduce){*{animation:none!important}"
       ".rainlayer{display:none}}")
 
-    alt = "Arslan Spahić — portrait drawn in binary digits, next to a terminal introduction"
+    alt = ("Arslan Spahić — portrait drawn in binary digits over a city skyline at sunset, "
+           "next to a terminal introduction")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
             f'role="img" aria-label="{escape(alt)}">\n<title>{escape(alt)}</title>\n'
             f'<style>{"".join(css)}</style>\n'
-            f'<rect width="{W}" height="{H}" fill="{BG}"/>\n' + "\n".join(body) + "\n</svg>\n")
+            f'<rect width="{W}" height="{H}" fill="{BG}"/>\n'
+            + (city_background() + "\n" if SUNSET else "") + "\n".join(body) + "\n</svg>\n")
 
 
 def main():
