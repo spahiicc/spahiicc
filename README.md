@@ -1,73 +1,63 @@
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=spahiicc&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Developer%20•%20Builder%20•%20Problem%20Solver&descAlignY=58&descSize=18" width="100%"/>
-
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=800&color=36BCF7&center=true&vCenter=true&width=600&lines=Hey+there%2C+I'm+spahiicc+%F0%9F%91%8B;Android+%26+Web+Developer;Building+smart+IoT+projects+%F0%9F%8C%B1;Always+learning%2C+always+shipping+%F0%9F%9A%80" alt="Typing SVG" />
-</a>
-
-<br/>
-
-<img src="https://komarev.com/ghpvc/?username=spahiicc&color=36BCF7&style=for-the-badge&label=PROFILE+VIEWS" />
-
-</div>
-
----
-
-### 🧠 About me
-
-```js
-const spahiicc = {
-  location: "Tuzla, Bosnia & Herzegovina 🇧🇦",
-  currentlyBuilding: "SmartGreenhouse – IoT app with Android + Firebase 🌱",
-  learning: ["Kotlin", "Cloud", "Clean Architecture"],
-  hobbies: ["Coding", "Gaming", "Tech"],
-  motto: "If it works, make it better."
-};
-```
-
----
-
-### ⚡ Tech stack
-
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=java,kotlin,androidstudio,firebase,html,css,js,python,wordpress,git,github,vscode,idea,apple&perline=7" />
+  <img src="profil.svg" width="100%" alt="Portrait of Arslan Spahić drawn in ice-blue binary digits that rain into place, next to a terminal listing his focus, main project and stack" />
 </p>
 
----
+# Arslan Spahić
 
-### 🚀 Featured project
+I build systems that connect hardware, AI and software: sensors and microcontrollers that collect data, models that make sense of it, and web and mobile apps that let people act on it. Most of my work sits where an ESP32 or a Raspberry Pi meets a cloud database and a clean interface.
 
-| Project | Description | Stack |
-|---|---|---|
-| 🌱 **SmartGreenhouse** | Smart greenhouse monitoring – sensors, live data & control from your phone | Android · Firebase · Web |
+## Featured project: SmartGreenhouse
 
----
+**[smartgreenhouse.onrender.com](https://smartgreenhouse.onrender.com)**
 
-### 📊 GitHub stats
+An autonomous smart greenhouse with a live web dashboard and the companion app ASD Garden 4.0.
 
-<div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=spahiicc&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=spahiicc&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" />
-</div>
+- A Raspberry Pi controller reads temperature, air humidity, soil moisture and light in real time and writes them to a Realtime Database.
+- Watering and roof opening run automatically and can also be switched from the dashboard; commands go back to the controller through the same database.
+- A plant health score starts at 100 and drops for dry or waterlogged soil, temperature out of range, and too little or too much light.
+- Solar panel and battery, with water tank level and energy use shown on the dashboard.
+- ASD Garden 4.0 runs on Android and in the browser, with a 3D walkthrough of the greenhouse, an AI assistant (forecast, plant care advice, pausing irrigation when rain is coming) and alerts for dry soil, overheating and low battery.
 
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=spahiicc&theme=tokyonight&hide_border=true" />
-</div>
+## Skills
 
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=spahiicc&theme=tokyo-night&hide_border=true&area=true" width="100%" />
-</div>
+| Area | Tools and experience |
+| --- | --- |
+| Languages | C++, Java, Python, JavaScript, TypeScript, HTML, CSS, XML |
+| Web & Mobile | Next.js, Three.js, Firebase, React Native, native Android (Java), push notifications, Samsung Smart TV apps (Tizen), UI/UX design, dark and neo-brutalist interfaces, digital QR menus for restaurants |
+| AI & Machine Learning | Custom neural networks trained in Google Colab (plant disease detection, weather forecasting), AI-assisted development with Claude Code and Gemini |
+| IoT & Embedded | Raspberry Pi 4, ESP32, Arduino, sensors (DHT11, soil moisture, light, ultrasonic), relays, servo motors (PWM), 16x2 LCD (4-bit and I2C), operational amplifiers |
+| Automation & Power | Automated irrigation, heating/cooling, planting mechanisms, solar power, battery management, energy monitoring |
 
----
+## Education and certificates
 
-<div align="center">
+| Year | Achievement | Issuer |
+| --- | --- | --- |
+| 2026 | **1st place**, first scientific conference of pupils and students “Young People in Science and Technology: From Idea to Innovation” (team entry) | University of Tuzla, Faculty of Technology |
+| 2024 | **Junior Python Developer**, Junior Python Start program | Digital School, Sarajevo |
+| 2024 | **3rd place**, city competition in informatics, 9th grade category | Pedagogical Institute of Tuzla Canton, UPiNITK |
+| 2023 | **Junior Front-End Developer**, one-year Junior Front-End Development program (Best Student, Best Project ×2) | Digital School, Sarajevo |
+| 2023 | **3rd place**, city competition in informatics, grades 6–9 | Pedagogical Institute of Tuzla Canton, UPiNITK |
+| 2023 | **1st place**, school competition in informatics | Primary school |
 
-### 🤝 Let's connect
+<details>
+<summary>More certificates and recognitions</summary>
 
-<a href="mailto:tvoj@email.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-<a href="https://discord.com/users/TVOJ_ID"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white"/></a>
+| Year | Achievement | Issuer |
+| --- | --- | --- |
+| 2026 | Qualifying round completed, Kings Academic Olympiads | Kings International |
+| 2024 | 2nd place, school competition in informatics | Primary school |
+| 2024 | Recognition for representing the school at the city and cantonal informatics competitions | Primary school |
+| 2023 | HTML & CSS, advanced level: all learning goals met, final project submitted | Digital School |
+| 2023 | Recognition for competing in the 4th city competition in informatics | UPiNITK |
+| 2022 | Certificate of participation, ITvizija competition | CPCD |
+| 2022 | Recognition for competing in the 3rd city competition in informatics | UPiNITK |
+| 2022 | Recognition for representing the school at the city and cantonal informatics competitions | Primary school |
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%"/>
+</details>
 
-</div>
+## Contact
+
+- Email: [piksi2654@gmail.com](mailto:piksi2654@gmail.com)
+- Project site: [smartgreenhouse.onrender.com](https://smartgreenhouse.onrender.com)
+
+<sub>The portrait is generated from a photo by <code>generate.py</code>; the photo itself is not in this repository.</sub>

@@ -1,0 +1,13 @@
+# Private originals - never publish
+foto.*
+diplome/
+*.heic
+*.HEIC
+*.JPG
+*.jpg
+*.jpeg
+# Local tooling
+.venv/
+__pycache__/
+.DS_Store
+preview/
