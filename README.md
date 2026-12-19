@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="profil.svg" width="100%" alt="Portrait of Arslan Spahić drawn in ice-blue binary digits that rain into place, next to a terminal listing his focus, main project and stack" />
+  <img src="profil.svg?v=dark2" width="100%" alt="Portrait of Arslan Spahić drawn in ice-blue binary digits that rain into place, next to a terminal listing his focus, main project and stack" />
 </p>
 
 # Arslan Spahić
