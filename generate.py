@@ -19,7 +19,7 @@ BLACK_POINT = 0.26        # brightness below this is left empty
 ASSEMBLE_SECONDS = 3.6    # time for the rain to settle into the face
 FLICKER_FRACTION = 0.035  # share of digits that keep gently flickering
 SEED = 7
-SUNSET = True             # city skyline at sunset behind everything
+SUNSET = False            # city skyline at sunset behind everything
 SUN_X, SUN_Y, SUN_R = 905, 548, 58
 HORIZON = 470             # where the sky glow peaks behind the skyline
 
@@ -34,7 +34,7 @@ SHOULDER_SLOPE = 1.6       # how fast the shoulder region widens downwards
 W, H = 1200, 600
 FACE_X, FACE_Y, FACE_W, FACE_H = 24, 18, 528, 564
 CHAR_ASPECT = 1.6         # glyph cell height / width for a monospace font
-TERM_X, TERM_Y, TERM_W, TERM_H = 580, 40, 600, 420
+TERM_X, TERM_Y, TERM_W, TERM_H = 580, 96, 600, 420
 TERM_FONT = 22
 TERMINAL = [
     ("cmd", "whoami"),
@@ -352,8 +352,9 @@ def build_svg(levels):
     a("@media (prefers-reduced-motion:reduce){*{animation:none!important}"
       ".rainlayer{display:none}}")
 
-    alt = ("Arslan Spahić — portrait drawn in binary digits over a city skyline at sunset, "
-           "next to a terminal introduction")
+    alt = ("Arslan Spahić — portrait drawn in binary digits"
+           + (" over a city skyline at sunset" if SUNSET else "")
+           + ", next to a terminal introduction")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
             f'role="img" aria-label="{escape(alt)}">\n<title>{escape(alt)}</title>\n'
             f'<style>{"".join(css)}</style>\n'
